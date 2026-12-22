@@ -79,6 +79,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: site            # 把 site/ 文件夹打包，交给下面的 deploy 任务
+          retention-days: 30    # 保留 30 天，晚点批准部署也不会过期（默认只有 1 天）
 
   # 第四个任务：发布到 GitHub Pages
   deploy:
