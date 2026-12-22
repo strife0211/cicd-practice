@@ -5,7 +5,7 @@
 - **CI**：推送代码 → 机器自动检查和测试 → 结果显示为 ✅ 或 ❌
 - **CD**：测试通过 → 自动生成网页 → 自动发布到网上
 
-第 1～3 步练 CI，第 4～7 步练 CD。
+第 1～3 步练 CI，第 4～7 步练 CD。做完一遍之后想复习，看 [PRACTICE.md](PRACTICE.md)。
 
 ## 准备工作
 
@@ -162,7 +162,8 @@ def test_power():
 ### 练习 4：测试不过就不许合并
 
 仓库 **Settings → Branches → Add branch ruleset**（或 Add classic branch protection rule）：
-目标分支选 `main`，勾选 **Require status checks to pass**，把下面这些检查都加进去：
+把 **Enforcement status** 设为 **Active**（Disabled 的规则不生效），目标分支选 `main`，
+勾选 **Require status checks to pass**，把下面这些检查都加进去：
 
 - `lint`
 - `test (3.12)`
