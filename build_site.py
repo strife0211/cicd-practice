@@ -30,6 +30,9 @@ def examples() -> list[tuple[str, float]]:
         ("2 的 10 次方", power(2, 10)),
     ]
 
+def format_result(value: float) -> str:
+    """整数结果不显示小数点：4.0 显示成 4，2.5 保持不变。"""
+    return str(int(value)) if value == int(value) else str(value)
 
 def version_html() -> str:
     """显示这个网页是从哪一次提交构建出来的。"""
@@ -45,7 +48,7 @@ def version_html() -> str:
 def build_html() -> str:
     """生成整个网页的 HTML。"""
     rows = "\n".join(
-        f"        <tr><td>{html.escape(expr)}</td><td>{result}</td></tr>"
+        f"        <tr><td>{html.escape(expr)}</td><td>{format_result(result)}</td></tr>"
         for expr, result in examples()
     )
     built_at = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S")
