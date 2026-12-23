@@ -1,0 +1,1 @@
+from build_site import format_result
